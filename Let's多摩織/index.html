@@ -1,0 +1,796 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Let's多摩織活動記録</title>
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "游明朝", "Yu Mincho", serif;
+  background-color: #ffffff;
+  color: #222;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+main {
+  width: 100%;
+  max-width: 1125px;
+  margin: 0 auto;
+  background-color: #f0efe6;
+  overflow: hidden;
+}
+
+section {
+  width: 100%;
+}
+
+
+/* =========================
+   メインビジュアル
+========================= */
+header {
+  position: relative;
+}
+
+.main-img {
+  width: 100%;
+  height: auto;
+}
+
+.red-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15px;
+  background-color: #490c0c;
+  z-index: 2;
+}
+
+.logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 537px;
+  max-width: 90%;
+  height: auto;
+}
+
+
+/* =========================
+   多摩織とは
+========================= */
+.tamaori-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+  padding: 80px 10%;
+}
+
+.tamaori-text {
+  width: 55%;
+  min-width: 0;
+}
+
+.tamaori-text h2 {
+  font-weight: normal;
+  font-size: 32px;
+  display: inline-block;
+  position: relative;
+  margin-bottom: 25px;
+  z-index: 1;
+}
+
+.tamaori-text h2::after {
+  content: "";
+  position: absolute;
+  width: 110%;
+  height: 5px;
+  background-color: #8b211c;
+  left: -15px;
+  bottom: 5px;
+  z-index: -1;
+}
+
+.tamaori-text p {
+  font-size: 18px;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+}
+
+.tamaori-image {
+  width: 40%;
+  max-width: 454px;
+  flex-shrink: 0;
+}
+
+.tamaori-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid #101b50;
+}
+
+
+/* =========================
+   Let's多摩織の活動
+========================= */
+.activity-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5%;
+  padding: 30px 10% 100px;
+}
+
+.activity-intro-image {
+  width: 40%;
+  max-width: 454px;
+  flex-shrink: 0;
+}
+
+.activity-intro-image img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid #650d0d;
+}
+
+.activity-intro-text {
+  width: 55%;
+  min-width: 0;
+}
+
+.activity-intro-text h2 {
+  font-size: 32px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+.activity-intro-text p {
+  font-size: 18px;
+  line-height: 1.9;
+  letter-spacing: 0.05em;
+}
+
+
+/* =========================
+   スケジュール
+========================= */
+.schedule {
+  width: 80%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-bottom: 100px;
+}
+
+.schedule-title {
+  background-color: #650d0d;
+  color: #fff;
+  text-align: center;
+  border-radius: 50px;
+  padding: 15px 20px;
+  width: 70%;
+  margin: 0 auto 35px;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+.schedule-list {
+  list-style: none;
+}
+
+.schedule-list li {
+  text-align: center;
+  padding: 12px 5px;
+  font-size: 18px;
+  border-bottom: 1px dotted #777;
+  line-height: 1.8;
+}
+
+.schedule-list li:last-child {
+  border-bottom: none;
+}
+
+
+/* =========================
+   活動記録
+========================= */
+.records {
+  width: 90%;
+  max-width: 950px;
+  margin: 0 auto;
+  padding-bottom: 80px;
+}
+
+.records-title {
+  background-color: #650d0d;
+  color: #fff;
+  text-align: center;
+  border-radius: 50px;
+  padding: 15px 20px;
+  width: 45%;
+  margin: 0 auto 60px;
+  font-size: 20px;
+  font-weight: normal;
+}
+
+
+/* 記録1件 */
+.record {
+  margin-bottom: 100px;
+}
+
+.record-date {
+  text-align: center;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.record h3 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: normal;
+  margin-bottom: 25px;
+}
+
+
+/* =========================
+   スライドギャラリー
+========================= */
+
+/* ギャラリー全体 */
+.record-gallery {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 90%;
+  margin: 0 auto;
+}
+
+/* 写真の表示窓 */
+.slider-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* 写真を横並びにする */
+.slider-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.4s ease;
+}
+
+/* 各写真 */
+.slider-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+
+/* 左右ボタン */
+.gallery-arrow {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  background-color: #918383;
+  color: white;
+  border: none;
+
+  font-size: 28px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+}
+
+.gallery-arrow:hover {
+  background-color: #650d0d;
+}
+
+
+/* =========================
+   説明文
+========================= */
+.record-description {
+  width: 90%;
+  margin: 30px auto 0;
+  border-left: 8px solid #650d0d;
+  padding: 10px 20px;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+
+/* =========================
+   ページ下部
+========================= */
+.bottom-line {
+  width: 80%;
+  height: 1px;
+  background-color: #b9a59b;
+  margin: 0 auto 50px;
+}
+
+
+/* =========================
+   スマホ対応
+========================= */
+@media screen and (max-width: 600px) {
+
+  main {
+    width: 100%;
+  }
+
+  /* メイン画像 */
+  .red-bar {
+    height: 7px;
+  }
+
+  .logo {
+    width: 70%;
+  }
+
+
+  /* 多摩織とは */
+  .tamaori-section {
+    padding: 40px 6%;
+    gap: 5%;
+  }
+
+  .tamaori-text {
+    width: 55%;
+  }
+
+  .tamaori-text h2 {
+    font-size: clamp(15px, 4vw, 24px);
+    margin-bottom: 15px;
+  }
+
+  .tamaori-text h2::after {
+    height: 3px;
+    left: -8px;
+    bottom: 3px;
+  }
+
+  .tamaori-text p {
+    font-size: clamp(10px, 2.7vw, 14px);
+    line-height: 1.8;
+    letter-spacing: 0;
+  }
+
+  .tamaori-image {
+    width: 40%;
+  }
+
+  .tamaori-image img {
+    border-width: 5px;
+  }
+
+
+  /* Let's多摩織 */
+  .activity-intro {
+    padding: 20px 6% 70px;
+    gap: 5%;
+  }
+
+  .activity-intro-image {
+    width: 43%;
+  }
+
+  .activity-intro-image img {
+    border-width: 5px;
+  }
+
+  .activity-intro-text {
+    width: 52%;
+  }
+
+  .activity-intro-text h2 {
+    font-size: clamp(15px, 4vw, 24px);
+    margin-bottom: 15px;
+  }
+
+  .activity-intro-text p {
+    font-size: clamp(10px, 2.7vw, 14px);
+    line-height: 1.8;
+    letter-spacing: 0;
+  }
+
+
+  /* スケジュール */
+  .schedule {
+    width: 85%;
+    padding-bottom: 70px;
+  }
+
+  .schedule-title {
+    width: 85%;
+    font-size: 14px;
+    padding: 12px 10px;
+    margin-bottom: 25px;
+  }
+
+  .schedule-list li {
+    font-size: 12px;
+    padding: 8px 3px;
+    line-height: 1.8;
+  }
+
+
+  /* 活動記録 */
+  .records {
+    width: 90%;
+    padding-bottom: 50px;
+  }
+
+  .records-title {
+    width: 50%;
+    font-size: 14px;
+    padding: 12px 10px;
+    margin-bottom: 40px;
+  }
+
+  .record {
+    margin-bottom: 70px;
+  }
+
+  .record-date {
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+
+  .record h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+
+  /* スライド */
+  .record-gallery {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .gallery-arrow {
+    width: 25px;
+    height: 25px;
+    font-size: 18px;
+  }
+
+
+  /* 説明 */
+  .record-description {
+    width: 90%;
+    margin-top: 20px;
+    border-left-width: 5px;
+    padding: 8px 12px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .bottom-line {
+    width: 80%;
+    margin-bottom: 30px;
+  }
+}
+
+
+/* =========================
+   PCでの調整
+========================= */
+@media screen and (min-width: 601px) {
+
+  .tamaori-section,
+  .activity-intro {
+    padding-left: 10%;
+    padding-right: 10%;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<main>
+
+  <!-- =========================
+       メインビジュアル
+  ========================= -->
+  <header>
+    <div class="red-bar"></div>
+
+    <h1>
+      <img src="images/main.png" alt="メイン画像" class="main-img">
+    </h1>
+
+    <img src="images/logo.png" alt="ロゴ" class="logo">
+  </header>
+
+
+  <!-- =========================
+       多摩織とは
+  ========================= -->
+  <section class="tamaori-section">
+
+    <div class="tamaori-text">
+      <h2>多摩織とは</h2>
+
+      <p>
+        八王子市周辺で江戸時代から受け継がれている
+        伝統的な絹織物。長い歴史と高度な技術が評価
+        され、東京と指定の伝統工芸品、および日本遺
+        産の構成文化財にも認定されている。
+      </p>
+    </div>
+
+    <div class="tamaori-image">
+      <img src="images/maru1.png" alt="多摩織">
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       Let's多摩織の活動
+  ========================= -->
+  <section class="activity-intro">
+
+    <div class="activity-intro-image">
+      <img src="images/maru2.png" alt="多摩織の活動">
+    </div>
+
+    <div class="activity-intro-text">
+      <h2>Let's多摩織の活動</h2>
+
+      <p>
+        多摩織の魅力を広めるため、
+        さまざまな活動を行っています。
+        多摩織の歴史や技術を学び、
+        イベントやワークショップを通して
+        多くの人に知ってもらうことを
+        目指しています。
+      </p>
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       スケジュール
+  ========================= -->
+  <section class="schedule">
+
+    <h2 class="schedule-title">
+      7月〜11月のスケジュール
+    </h2>
+
+    <ul class="schedule-list">
+      <li>7月ー準備期間</li>
+      <li>8月ー高尾の森わくわくビレッジWS</li>
+      <li>9月ー学園祭販売準備</li>
+      <li>10月ー高尾駒木野庭園WS&amp;展示</li>
+      <li>東京造形大学学園祭「CS祭」出店</li>
+      <li>11月ー桑都のはた織WS&amp;小物販売</li>
+    </ul>
+
+  </section>
+
+
+  <!-- =========================
+       活動記録
+  ========================= -->
+  <section class="records">
+
+    <h2 class="records-title">活動記録</h2>
+
+
+    <!-- =========================
+         活動記録1
+         高尾の森わくわくビレッジ
+    ========================= -->
+    <article class="record">
+
+      <p class="record-date">2025.8.29</p>
+
+      <h3>高尾の森わくわくビレッジ WS</h3>
+
+
+      <!-- スライドギャラリー -->
+      <div class="record-gallery slider" id="waku-slider">
+
+        <!-- 左ボタン -->
+        <button
+          class="gallery-arrow left"
+          onclick="slideMove('waku-slider', -1)"
+          aria-label="前の写真">
+          ‹
+        </button>
+
+        <!-- 写真 -->
+        <div class="slider-window">
+          <div class="slider-track">
+
+              <img src="images/waku1.png" alt="活動写真1">
+            <img src="images/waku2.jpg" alt="活動写真1">
+            <img src="images/waku3.jpg" alt="活動写真2">
+            <img src="images/waku4.jpg" alt="活動写真3">
+            <img src="images/waku5.jpg" alt="活動写真4">
+
+          </div>
+        </div>
+
+        <!-- 右ボタン -->
+        <button
+          class="gallery-arrow right"
+          onclick="slideMove('waku-slider', 1)"
+          aria-label="次の写真">
+          ›
+        </button>
+
+      </div>
+
+
+      <!-- 説明文 -->
+      <div class="record-description">
+        <p>
+          1回目のワークショップは、旧高校の校舎を改修した体験型学習施設
+「高尾の森わくわくビレッジ」にて開催した。
+親子連れや小さなお子様が多く訪れる施設ということもあり、ターゲットを子どもたちに絞り、楽しみながら作れる制作物を企画。また、制作に入る前に伝統工芸「多摩織」の魅力や作り方を分かりやすく伝えるためのオリジナル映像も制作した。
+当日は多くの子どもたちに笑顔で制作を楽しんでもらうことができ、充実した時間となった。一方で、初開催ということもあり当日の段取りや事前準備においては多くの反省点も見つかり、次回以降の活動へと繋がる貴重な第一歩となった。 
+        </p>
+      </div>
+
+    </article>
+
+
+    <!-- =========================
+         活動記録2
+         CS祭
+    ========================= -->
+    <article class="record">
+
+      <p class="record-date">2025.10.16-18</p>
+
+      <h3>東京造形大学 CS祭マーケット出店</h3>
+
+      <div class="record-gallery">
+
+        <button class="gallery-arrow left" aria-label="前の写真">
+          ‹
+        </button>
+
+        <img src="images/record2.png" alt="CS祭マーケット">
+
+        <button class="gallery-arrow right" aria-label="次の写真">
+          ›
+        </button>
+
+      </div>
+
+      <div class="record-description">
+        <p>
+          多摩織に関連した商品や小物を販売し、
+          多摩織の魅力を知ってもらうための活動を行いました。
+          来場者の方々に作品を見てもらい、
+          多摩織に親しんでもらう機会となりました。
+        </p>
+      </div>
+
+    </article>
+
+  </section>
+
+
+  <!-- =========================
+       ページ下部
+  ========================= -->
+  <div class="bottom-line"></div>
+
+</main>
+
+
+<!-- =========================
+     JavaScript
+     スライド機能
+========================= -->
+<script>
+
+  // スライドの現在位置を保存
+  const slideIndexes = {};
+
+  // スライドを移動する関数
+  function slideMove(sliderId, direction) {
+
+    const slider = document.getElementById(sliderId);
+    const track = slider.querySelector('.slider-track');
+    const slides = track.querySelectorAll('img');
+
+    // 初期位置
+    if (slideIndexes[sliderId] === undefined) {
+      slideIndexes[sliderId] = 0;
+    }
+
+    // 移動
+    slideIndexes[sliderId] += direction;
+
+    // 最後から次へ進んだ場合、最初へ
+    if (slideIndexes[sliderId] >= slides.length) {
+      slideIndexes[sliderId] = 0;
+    }
+
+    // 最初から前へ戻った場合、最後へ
+    if (slideIndexes[sliderId] < 0) {
+      slideIndexes[sliderId] = slides.length - 1;
+    }
+
+    // 横方向に移動
+    track.style.transform =
+      `translateX(-${slideIndexes[sliderId] * 100}%)`;
+  }
+
+
+  // スマホのスワイプ操作
+  document.querySelectorAll('.slider').forEach(slider => {
+
+    let startX = 0;
+    let endX = 0;
+
+    const windowArea = slider.querySelector('.slider-window');
+
+    windowArea.addEventListener('touchstart', function(e) {
+      startX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    windowArea.addEventListener('touchend', function(e) {
+      endX = e.changedTouches[0].screenX;
+
+      const diff = startX - endX;
+
+      // 50px以上動いた場合のみスライド
+      if (Math.abs(diff) > 50) {
+        const direction = diff > 0 ? 1 : -1;
+        slideMove(slider.id, direction);
+      }
+    }, { passive: true });
+
+  });
+
+</script>
+
+</body>
+</html>
