@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -18,7 +17,7 @@
 }
 
 body {
-  font-family: "游明朝", "Yu Mincho", serif;
+  font-family: "游明朝", "Yu Mincho", "Hiragino Mincho ProN", serif;
   background-color: #ffffff;
   color: #222;
 }
@@ -96,29 +95,35 @@ header {
   display: inline-block;
   position: relative;
   margin-bottom: 25px;
+  padding-left: 35px;
   z-index: 1;
+}
+
+.tamaori-text h2 span {
+  font-size: 20px;
+  margin-left: 4px;
 }
 
 .tamaori-text h2::after {
   content: "";
   position: absolute;
-  width: 110%;
-  height: 5px;
+  width: 108%;
+  height: 4px;
   background-color: #8b211c;
-  left: -15px;
-  bottom: 5px;
+  left: 0;
+  bottom: 4px;
   z-index: -1;
 }
 
 .tamaori-text p {
-  font-size: 18px;
-  line-height: 1.9;
+  font-size: 17px;
+  line-height: 1.95;
   letter-spacing: 0.05em;
 }
 
 .tamaori-image {
   width: 40%;
-  max-width: 454px;
+  max-width: 430px;
   flex-shrink: 0;
 }
 
@@ -127,7 +132,7 @@ header {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 8px solid #101b50;
+  border: 10px solid #101b50;
 }
 
 
@@ -138,13 +143,13 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5%;
+  gap: 6%;
   padding: 30px 10% 100px;
 }
 
 .activity-intro-image {
   width: 40%;
-  max-width: 454px;
+  max-width: 430px;
   flex-shrink: 0;
 }
 
@@ -153,23 +158,38 @@ header {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 8px solid #650d0d;
+  border: 10px solid #650d0d;
 }
 
 .activity-intro-text {
-  width: 55%;
+  width: 54%;
   min-width: 0;
 }
 
 .activity-intro-text h2 {
   font-size: 32px;
   font-weight: normal;
+  display: inline-block;
+  position: relative;
   margin-bottom: 25px;
+  padding-right: 15px;
+  z-index: 1;
+}
+
+.activity-intro-text h2::after {
+  content: "";
+  position: absolute;
+  width: 105%;
+  height: 4px;
+  background-color: #8b211c;
+  left: -5px;
+  bottom: 4px;
+  z-index: -1;
 }
 
 .activity-intro-text p {
-  font-size: 18px;
-  line-height: 1.9;
+  font-size: 17px;
+  line-height: 1.95;
   letter-spacing: 0.05em;
 }
 
@@ -179,7 +199,7 @@ header {
 ========================= */
 .schedule {
   width: 80%;
-  max-width: 800px;
+  max-width: 780px;
   margin: 0 auto;
   padding-bottom: 100px;
 }
@@ -190,10 +210,11 @@ header {
   text-align: center;
   border-radius: 50px;
   padding: 15px 20px;
-  width: 70%;
+  width: 68%;
   margin: 0 auto 35px;
   font-size: 20px;
   font-weight: normal;
+  letter-spacing: 0.08em;
 }
 
 .schedule-list {
@@ -201,11 +222,16 @@ header {
 }
 
 .schedule-list li {
-  text-align: center;
-  padding: 12px 5px;
+  text-align: left;
+  padding: 12px 10% 12px 24%;
   font-size: 18px;
-  border-bottom: 1px dotted #777;
+  border-bottom: 1px dotted #888;
   line-height: 1.8;
+  letter-spacing: 0.05em;
+}
+
+.schedule-list li.sub-item {
+  padding-left: 34%;
 }
 
 .schedule-list li:last-child {
@@ -214,105 +240,126 @@ header {
 
 
 /* =========================
-   活動記録
+   活動記録 & 今後の活動 共通見出し
 ========================= */
-.records {
+.records,
+.future-section {
   width: 90%;
   max-width: 950px;
   margin: 0 auto;
-  padding-bottom: 80px;
+  padding-bottom: 60px;
 }
 
-.records-title {
+.section-pill-title {
   background-color: #650d0d;
   color: #fff;
   text-align: center;
   border-radius: 50px;
   padding: 15px 20px;
   width: 45%;
-  margin: 0 auto 60px;
+  margin: 0 auto 65px;
   font-size: 20px;
   font-weight: normal;
+  letter-spacing: 0.1em;
 }
 
 
-/* 記録1件 */
+/* =========================
+   記録1件
+========================= */
 .record {
-  margin-bottom: 100px;
+  margin-bottom: 110px;
 }
 
 .record-date {
   text-align: center;
-  font-size: 14px;
-  margin-bottom: 10px;
+  font-size: 15px;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
 }
 
 .record h3 {
   text-align: center;
   font-size: 28px;
   font-weight: normal;
-  margin-bottom: 25px;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+
+.record-meta {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 28px;
+}
+
+/* メタ情報がない記録用の余白調整 */
+.record h3.no-meta {
+  margin-bottom: 30px;
 }
 
 
 /* =========================
    スライドギャラリー
 ========================= */
-
-/* ギャラリー全体 */
 .record-gallery {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  width: 90%;
+  gap: 18px;
+  width: 92%;
   margin: 0 auto;
 }
 
-/* 写真の表示窓 */
 .slider-window {
   flex: 1;
   min-width: 0;
   overflow: hidden;
+  background-color: #e4e2d8;
 }
 
-/* 写真を横並びにする */
 .slider-track {
   display: flex;
   width: 100%;
   transition: transform 0.4s ease;
 }
 
-/* 各写真 */
 .slider-track img {
   flex: 0 0 100%;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
 }
 
+/* 今後の活動用の正方形に近い比率 */
+.slider-track.square-ratio img {
+  aspect-ratio: 1 / 1;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+#future-slider .slider-window {
+  max-width: 560px;
+  flex: 0 1 560px;
+}
 
 /* 左右ボタン */
 .gallery-arrow {
-  position: static;
-  transform: none;
   flex-shrink: 0;
-
-  width: 40px;
-  height: 40px;
-
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   background-color: #918383;
-  color: white;
+  color: #ffffff;
   border: none;
-
-  font-size: 28px;
-
+  font-size: 26px;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .gallery-arrow:hover {
@@ -324,23 +371,51 @@ header {
    説明文
 ========================= */
 .record-description {
-  width: 90%;
-  margin: 30px auto 0;
-  border-left: 8px solid #650d0d;
-  padding: 10px 20px;
-  font-size: 16px;
-  line-height: 1.9;
+  width: 82%;
+  margin: 32px auto 0;
+  border-left: 7px solid #650d0d;
+  padding: 6px 0 6px 22px;
+  font-size: 15px;
+  line-height: 2.0;
+  letter-spacing: 0.03em;
+}
+
+.record-description p + p {
+  margin-top: 14px;
 }
 
 
 /* =========================
-   ページ下部
+   フッター
 ========================= */
 .bottom-line {
-  width: 80%;
+  width: 82%;
   height: 1px;
   background-color: #b9a59b;
-  margin: 0 auto 50px;
+  margin: 10px auto 45px;
+}
+
+footer {
+  text-align: center;
+}
+
+.footer-info {
+  font-size: 13px;
+  line-height: 1.9;
+  color: #333;
+  padding-bottom: 45px;
+}
+
+.footer-info .contact {
+  margin-top: 14px;
+}
+
+.copyright {
+  background-color: #490c0c;
+  color: #ffffff;
+  font-size: 12px;
+  padding: 16px 10px;
+  letter-spacing: 0.05em;
 }
 
 
@@ -353,7 +428,6 @@ header {
     width: 100%;
   }
 
-  /* メイン画像 */
   .red-bar {
     height: 7px;
   }
@@ -362,10 +436,9 @@ header {
     width: 70%;
   }
 
-
   /* 多摩織とは */
   .tamaori-section {
-    padding: 40px 6%;
+    padding: 45px 6%;
     gap: 5%;
   }
 
@@ -374,14 +447,18 @@ header {
   }
 
   .tamaori-text h2 {
-    font-size: clamp(15px, 4vw, 24px);
-    margin-bottom: 15px;
+    font-size: clamp(16px, 4.2vw, 24px);
+    padding-left: 16px;
+    margin-bottom: 14px;
+  }
+
+  .tamaori-text h2 span {
+    font-size: clamp(11px, 2.8vw, 15px);
   }
 
   .tamaori-text h2::after {
     height: 3px;
-    left: -8px;
-    bottom: 3px;
+    bottom: 2px;
   }
 
   .tamaori-text p {
@@ -398,15 +475,14 @@ header {
     border-width: 5px;
   }
 
-
   /* Let's多摩織 */
   .activity-intro {
-    padding: 20px 6% 70px;
+    padding: 20px 6% 65px;
     gap: 5%;
   }
 
   .activity-intro-image {
-    width: 43%;
+    width: 42%;
   }
 
   .activity-intro-image img {
@@ -414,12 +490,18 @@ header {
   }
 
   .activity-intro-text {
-    width: 52%;
+    width: 53%;
   }
 
   .activity-intro-text h2 {
     font-size: clamp(15px, 4vw, 24px);
-    margin-bottom: 15px;
+    margin-bottom: 14px;
+    padding-right: 8px;
+  }
+
+  .activity-intro-text h2::after {
+    height: 3px;
+    bottom: 2px;
   }
 
   .activity-intro-text p {
@@ -428,35 +510,37 @@ header {
     letter-spacing: 0;
   }
 
-
   /* スケジュール */
   .schedule {
-    width: 85%;
-    padding-bottom: 70px;
+    width: 88%;
+    padding-bottom: 65px;
   }
 
   .schedule-title {
-    width: 85%;
+    width: 82%;
     font-size: 14px;
     padding: 12px 10px;
-    margin-bottom: 25px;
+    margin-bottom: 24px;
   }
 
   .schedule-list li {
     font-size: 12px;
-    padding: 8px 3px;
-    line-height: 1.8;
+    padding: 9px 5% 9px 14%;
   }
 
-
-  /* 活動記録 */
-  .records {
-    width: 90%;
-    padding-bottom: 50px;
+  .schedule-list li.sub-item {
+    padding-left: 26%;
   }
 
-  .records-title {
-    width: 50%;
+  /* 活動記録 & 今後の活動 */
+  .records,
+  .future-section {
+    width: 92%;
+    padding-bottom: 40px;
+  }
+
+  .section-pill-title {
+    width: 55%;
     font-size: 14px;
     padding: 12px 10px;
     margin-bottom: 40px;
@@ -468,56 +552,55 @@ header {
 
   .record-date {
     font-size: 11px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .record h3 {
     font-size: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
   }
 
+  .record-meta {
+    font-size: 10px;
+    margin-bottom: 18px;
+  }
 
   /* スライド */
   .record-gallery {
     width: 100%;
-    gap: 6px;
+    gap: 8px;
   }
 
   .gallery-arrow {
-    width: 25px;
-    height: 25px;
+    width: 26px;
+    height: 26px;
     font-size: 18px;
   }
-
 
   /* 説明 */
   .record-description {
     width: 90%;
     margin-top: 20px;
-    border-left-width: 5px;
-    padding: 8px 12px;
+    border-left-width: 4px;
+    padding: 4px 0 4px 12px;
     font-size: 11px;
-    line-height: 1.8;
+    line-height: 1.85;
   }
 
   .bottom-line {
-    width: 80%;
+    width: 85%;
     margin-bottom: 30px;
   }
-}
 
-
-/* =========================
-   PCでの調整
-========================= */
-@media screen and (min-width: 601px) {
-
-  .tamaori-section,
-  .activity-intro {
-    padding-left: 10%;
-    padding-right: 10%;
+  .footer-info {
+    font-size: 10px;
+    padding-bottom: 30px;
   }
 
+  .copyright {
+    font-size: 9px;
+    padding: 12px 8px;
+  }
 }
 
 </style>
@@ -533,12 +616,10 @@ header {
   ========================= -->
   <header>
     <div class="red-bar"></div>
-
     <h1>
-      <img src="images/main.png" alt="メイン画像" class="main-img">
+      <img src="images/main.png" alt="Let's多摩織 メインビジュアル" class="main-img">
     </h1>
-
-    <img src="images/logo.png" alt="ロゴ" class="logo">
+    <img src="images/logo.png" alt="Let's多摩織 ロゴ" class="logo">
   </header>
 
 
@@ -546,22 +627,16 @@ header {
        多摩織とは
   ========================= -->
   <section class="tamaori-section">
-
     <div class="tamaori-text">
-      <h2>多摩織とは</h2>
-
+      <h2>多摩織<span>とは</span></h2>
       <p>
-        八王子市周辺で江戸時代から受け継がれている
-        伝統的な絹織物。長い歴史と高度な技術が評価
-        され、東京と指定の伝統工芸品、および日本遺
-        産の構成文化財にも認定されている。
+        八王子市周辺で江戸時代から受け継がれている伝統的な絹織物。長い歴史と高度な技術が評価され、東京と指定の伝統工芸品、および日本遺産の構成文化財にも認定されている。
       </p>
     </div>
 
     <div class="tamaori-image">
-      <img src="images/maru1.png" alt="多摩織">
+      <img src="images/maru1.png" alt="多摩織の反物">
     </div>
-
   </section>
 
 
@@ -569,24 +644,17 @@ header {
        Let's多摩織の活動
   ========================= -->
   <section class="activity-intro">
-
     <div class="activity-intro-image">
-      <img src="images/maru2.png" alt="多摩織の活動">
+      <img src="images/maru2.png" alt="多摩織の活動の様子">
     </div>
 
     <div class="activity-intro-text">
       <h2>Let's多摩織の活動</h2>
-
       <p>
-        多摩織の魅力を広めるため、
-        さまざまな活動を行っています。
-        多摩織の歴史や技術を学び、
-        イベントやワークショップを通して
-        多くの人に知ってもらうことを
-        目指しています。
+        東京造形大学メディアデザイン専攻領域の三年生が参加している、多摩地域マイクロツーリズムプロジェクトのチーム。<br>
+        昨年からの継続で、反省点を改善しながら多摩織を地域の人に広める活動をしている。
       </p>
     </div>
-
   </section>
 
 
@@ -594,20 +662,16 @@ header {
        スケジュール
   ========================= -->
   <section class="schedule">
-
-    <h2 class="schedule-title">
-      7月〜11月のスケジュール
-    </h2>
+    <h2 class="schedule-title">7月〜11月のスケジュール</h2>
 
     <ul class="schedule-list">
       <li>7月ー準備期間</li>
       <li>8月ー高尾の森わくわくビレッジWS</li>
       <li>9月ー学園祭販売準備</li>
-      <li>10月ー高尾駒木野庭園WS&amp;展示</li>
-      <li>東京造形大学学園祭「CS祭」出店</li>
-      <li>11月ー桑都のはた織WS&amp;小物販売</li>
+      <li>10月ー高尾駒木野庭園WS＆展示</li>
+      <li class="sub-item">東京造形大学学園祭「CS祭」出店</li>
+      <li>11月ー桑都の社WS＆小物販売</li>
     </ul>
-
   </section>
 
 
@@ -615,111 +679,170 @@ header {
        活動記録
   ========================= -->
   <section class="records">
+    <h2 class="section-pill-title">活動記録</h2>
 
-    <h2 class="records-title">活動記録</h2>
 
-
-    <!-- =========================
-         活動記録1
-         高尾の森わくわくビレッジ
-    ========================= -->
+    <!-- 活動記録1：高尾の森わくわくビレッジ -->
     <article class="record">
-
-      <p class="record-date">2025.8.29</p>
-
+      <p class="record-date">2026.8.29</p>
       <h3>高尾の森わくわくビレッジ WS</h3>
+      <p class="record-meta">
+        主催：京王電鉄(株) × 東京造形大学メディアデザイン専攻領域<br>
+        協力：沢井織物工場
+      </p>
 
-
-      <!-- スライドギャラリー -->
       <div class="record-gallery slider" id="waku-slider">
-
-        <!-- 左ボタン -->
-        <button
-          class="gallery-arrow left"
-          onclick="slideMove('waku-slider', -1)"
-          aria-label="前の写真">
-          ‹
-        </button>
-
-        <!-- 写真 -->
+        <button class="gallery-arrow left" onclick="slideMove('waku-slider', -1)" aria-label="前の写真">‹</button>
         <div class="slider-window">
           <div class="slider-track">
-
-              <img src="images/waku1.png" alt="活動写真1">
-            <img src="images/waku2.jpg" alt="活動写真1">
-            <img src="images/waku3.jpg" alt="活動写真2">
-            <img src="images/waku4.jpg" alt="活動写真3">
-            <img src="images/waku5.jpg" alt="活動写真4">
-
+            <img src="images/waku1.png" alt="わくわくビレッジ活動写真1">
+            <img src="images/waku2.jpg" alt="わくわくビレッジ活動写真2">
+            <img src="images/waku3.jpg" alt="わくわくビレッジ活動写真3">
+            <img src="images/waku4.jpg" alt="わくわくビレッジ活動写真4">
+            <img src="images/waku5.jpg" alt="わくわくビレッジ活動写真5">
           </div>
         </div>
-
-        <!-- 右ボタン -->
-        <button
-          class="gallery-arrow right"
-          onclick="slideMove('waku-slider', 1)"
-          aria-label="次の写真">
-          ›
-        </button>
-
+        <button class="gallery-arrow right" onclick="slideMove('waku-slider', 1)" aria-label="次の写真">›</button>
       </div>
 
-
-      <!-- 説明文 -->
       <div class="record-description">
-        <p>
-          1回目のワークショップは、旧高校の校舎を改修した体験型学習施設
-「高尾の森わくわくビレッジ」にて開催した。
-親子連れや小さなお子様が多く訪れる施設ということもあり、ターゲットを子どもたちに絞り、楽しみながら作れる制作物を企画。また、制作に入る前に伝統工芸「多摩織」の魅力や作り方を分かりやすく伝えるためのオリジナル映像も制作した。
-当日は多くの子どもたちに笑顔で制作を楽しんでもらうことができ、充実した時間となった。一方で、初開催ということもあり当日の段取りや事前準備においては多くの反省点も見つかり、次回以降の活動へと繋がる貴重な第一歩となった。 
-        </p>
+        <p>1回目のワークショップは、旧高校の校舎を改修した体験型学習施設「高尾の森わくわくビレッジ」にて開催した。</p>
+        <p>親子連れや小さなお子様が多く訪れる施設ということもあり、ターゲットを子どもたちに絞り、楽しみながら作れる制作物を企画。また、制作に入る前に伝統工芸「多摩織」の魅力や作り方を分かりやすく伝えるためのオリジナル映像も制作した。</p>
+        <p>当日は多くの子どもたちに笑顔で制作を楽しんでもらうことができ、充実した時間となった。一方で、初開催ということもあり当日の段取りや事前準備においては多くの反省点も見つかり、次回以降の活動へと繋がる貴重な第一歩となった。</p>
       </div>
-
     </article>
 
 
-    <!-- =========================
-         活動記録2
-         CS祭
-    ========================= -->
+    <!-- 活動記録2：東京造形大学 CS祭マーケット出店 -->
     <article class="record">
+      <p class="record-date">2026.10.16-18</p>
+      <h3 class="no-meta">東京造形大学 CS祭マーケット出店</h3>
 
-      <p class="record-date">2025.10.16-18</p>
-
-      <h3>東京造形大学 CS祭マーケット出店</h3>
-
-      <div class="record-gallery">
-
-        <button class="gallery-arrow left" aria-label="前の写真">
-          ‹
-        </button>
-
-        <img src="images/record2.png" alt="CS祭マーケット">
-
-        <button class="gallery-arrow right" aria-label="次の写真">
-          ›
-        </button>
-
+      <div class="record-gallery slider" id="cs-slider">
+        <button class="gallery-arrow left" onclick="slideMove('cs-slider', -1)" aria-label="前の写真">‹</button>
+        <div class="slider-window">
+          <div class="slider-track">
+            <!-- ※後から写真を用意して差し替えてください -->
+            <img src="images/cs1.jpg" alt="CS祭マーケット写真1">
+            <img src="images/cs2.jpg" alt="CS祭マーケット写真2">
+          </div>
+        </div>
+        <button class="gallery-arrow right" onclick="slideMove('cs-slider', 1)" aria-label="次の写真">›</button>
       </div>
 
       <div class="record-description">
-        <p>
-          多摩織に関連した商品や小物を販売し、
-          多摩織の魅力を知ってもらうための活動を行いました。
-          来場者の方々に作品を見てもらい、
-          多摩織に親しんでもらう機会となりました。
-        </p>
+        <!-- ※後からCS祭用の文章に差し替えてください -->
+        <p>1回目のワークショップは、旧高校の校舎を改修した体験型学習施設「高尾の森わくわくビレッジ」にて開催した。</p>
+        <p>親子連れや小さなお子様が多く訪れる施設ということもあり、ターゲットを子どもたちに絞り、楽しみながら作れる制作物を企画。また、制作に入る前に伝統工芸「多摩織」の魅力や作り方を分かりやすく伝えるためのオリジナル映像も制作した。</p>
+        <p>当日は多くの子どもたちに笑顔で制作を楽しんでもらうことができ、充実した時間となった。一方で、初開催ということもあり当日の段取りや事前準備においては多くの反省点も見つかり、次回以降の活動へと繋がる貴重な第一歩となった。</p>
+      </div>
+    </article>
+
+
+    <!-- 活動記録3：高尾駒木野庭園 WS＆展示 -->
+    <article class="record">
+      <p class="record-date">2026.10.31-11/1</p>
+      <h3>高尾駒木野庭園 WS＆展示</h3>
+      <p class="record-meta">
+        主催：高尾駒木野アーツ × 東京造形大学メディアデザイン専攻領域<br>
+        協力：織物工業組合、沢井織物工場
+      </p>
+
+      <div class="record-gallery slider" id="komagino-slider">
+        <button class="gallery-arrow left" onclick="slideMove('komagino-slider', -1)" aria-label="前の写真">‹</button>
+        <div class="slider-window">
+          <div class="slider-track">
+            <!-- ※後から写真を用意して差し替えてください -->
+            <img src="images/komagino1.jpg" alt="高尾駒木野庭園写真1">
+            <img src="images/komagino2.jpg" alt="高尾駒木野庭園写真2">
+          </div>
+        </div>
+        <button class="gallery-arrow right" onclick="slideMove('komagino-slider', 1)" aria-label="次の写真">›</button>
       </div>
 
+      <div class="record-description">
+        <p>2回目のワークショップは、高尾駒木野庭園様にてワークショップと展示を行った。<br>ワークショップでは、1回目の改善点をもとに、事前準備や制作物の見直しを行った。来園者の年齢層などを想定して制作物を絞り、用途に合わせてコースを選べる方式に変更した。制作物はヘアアクセサリー、お守り袋、巾着袋の3つに分類し、それぞれの用途に合わせたコースを用意した。事前予約で参加してくれた人に加え、庭園に立ち寄った際に飛び入りで参加してくれた人も多く、楽しみながら制作している様子が見られた。</p>
+        <p>展示では、八王子織物工業組合様に協力していただき、組合で実際に販売している商品の反物をお借りして展示した。ワークショップに参加するだけでなく、展示を見るために足を運んでくれた人も多く、想定していたターゲット層へのアプローチにもつながったと感じている。</p>
+      </div>
+    </article>
+
+
+    <!-- 活動記録4：千百年を紡ぐ八王子織物展 桑都の社 WS＆販売 -->
+    <article class="record">
+      <p class="record-date">2026.11.28-11.29</p>
+      <h3>千百年を紡ぐ八王子織物展<br>桑都の社 WS＆販売</h3>
+      <p class="record-meta">
+        主催：八王子織物工業組合様<br>
+        協力：沢井織物工場様
+      </p>
+
+      <div class="record-gallery slider" id="souto-slider">
+        <button class="gallery-arrow left" onclick="slideMove('souto-slider', -1)" aria-label="前の写真">‹</button>
+        <div class="slider-window">
+          <div class="slider-track">
+            <!-- ※後から写真を用意して差し替えてください -->
+            <img src="images/souto1.jpg" alt="桑都の社写真1">
+            <img src="images/souto2.jpg" alt="桑都の社写真2">
+          </div>
+        </div>
+        <button class="gallery-arrow right" onclick="slideMove('souto-slider', 1)" aria-label="次の写真">›</button>
+      </div>
+
+      <div class="record-description">
+        <p>これまで継続してご協力いただいている八王子織物工業組合様にお声がけいただき、10月オープンした「桑都の杜」で開催された「千百年を紡ぐ八王子織物展」に、ワークショップと展示で参加した。<br>ワークショップは各回30分、整理券制で実施。3名で受付を行い、すべての回が満席となるなど、大盛況だった。<br>織物に興味がある人、ものづくりが好きな人、ふらっと立ち寄ってくれた人など、さまざまな人が参加してくれた。小さなお子さまからご年配の方まで、幅広い世代に多摩織の体験を楽しんでもらうことができた。<br>「八王子織物は知っていたけど、多摩織は知らなかった」「多摩織のことは知っていたけど、実際に触れる機会はなかった」という人も多く、今回のワークショップが多摩織を知り、実際に触れてもらうきっかけになったと感じている。</p>
+      </div>
     </article>
 
   </section>
 
 
   <!-- =========================
-       ページ下部
+       今後の活動
+  ========================= -->
+  <section class="future-section">
+    <h2 class="section-pill-title">今後の活動</h2>
+
+    <article class="record">
+      <div class="record-gallery slider" id="future-slider">
+        <button class="gallery-arrow left" onclick="slideMove('future-slider', -1)" aria-label="前の写真">‹</button>
+        <div class="slider-window">
+          <div class="slider-track square-ratio">
+            <!-- ※後から写真を用意して差し替えてください -->
+            <img src="images/future1.jpg" alt="お守り袋手作りキット">
+            <img src="images/future2.jpg" alt="今後の活動写真2">
+          </div>
+        </div>
+        <button class="gallery-arrow right" onclick="slideMove('future-slider', 1)" aria-label="次の写真">›</button>
+      </div>
+
+      <div class="record-description">
+        <p>現在お声がけいただいている高尾の森わくわくビレッジと高尾駒木野庭園では、多摩織のキットや小物を常設販売させてもらうと話が進んでいる。<br>ワークショップは、開催したその場に参加してくれた人に多摩織を知ってもらう機会になる。常設販売という形で多摩織のキットや小物を置くことで、訪れた人がいつでも多摩織に出会い、知ってもらえるきっかけをつくれると考えている。<br>これからも、さまざまな形や方法を通して、多摩織に触れる入り口を少しずつ広げていきたい。</p>
+      </div>
+    </article>
+  </section>
+
+
+  <!-- =========================
+       フッター
   ========================= -->
   <div class="bottom-line"></div>
+
+  <footer>
+    <div class="footer-info">
+      <p>
+        東京造形大学<br>
+        〒192-0992 東京都八王子市宇津貫町 1556
+      </p>
+      <p class="contact">
+        TEL : 042-637-8111<br>
+        somu@zokei.ac.jp
+      </p>
+    </div>
+
+    <p class="copyright">
+      Copyright © 2026 東京造形大学 メディアデザイン専攻領域 Let's 多摩織チーム
+    </p>
+  </footer>
 
 </main>
 
@@ -729,47 +852,34 @@ header {
      スライド機能
 ========================= -->
 <script>
-
-  // スライドの現在位置を保存
   const slideIndexes = {};
 
-  // スライドを移動する関数
   function slideMove(sliderId, direction) {
-
     const slider = document.getElementById(sliderId);
     const track = slider.querySelector('.slider-track');
     const slides = track.querySelectorAll('img');
 
-    // 初期位置
     if (slideIndexes[sliderId] === undefined) {
       slideIndexes[sliderId] = 0;
     }
 
-    // 移動
     slideIndexes[sliderId] += direction;
 
-    // 最後から次へ進んだ場合、最初へ
     if (slideIndexes[sliderId] >= slides.length) {
       slideIndexes[sliderId] = 0;
     }
 
-    // 最初から前へ戻った場合、最後へ
     if (slideIndexes[sliderId] < 0) {
       slideIndexes[sliderId] = slides.length - 1;
     }
 
-    // 横方向に移動
-    track.style.transform =
-      `translateX(-${slideIndexes[sliderId] * 100}%)`;
+    track.style.transform = `translateX(-${slideIndexes[sliderId] * 100}%)`;
   }
-
 
   // スマホのスワイプ操作
   document.querySelectorAll('.slider').forEach(slider => {
-
     let startX = 0;
     let endX = 0;
-
     const windowArea = slider.querySelector('.slider-window');
 
     windowArea.addEventListener('touchstart', function(e) {
@@ -778,18 +888,14 @@ header {
 
     windowArea.addEventListener('touchend', function(e) {
       endX = e.changedTouches[0].screenX;
-
       const diff = startX - endX;
 
-      // 50px以上動いた場合のみスライド
       if (Math.abs(diff) > 50) {
         const direction = diff > 0 ? 1 : -1;
         slideMove(slider.id, direction);
       }
     }, { passive: true });
-
   });
-
 </script>
 
 </body>
