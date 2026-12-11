@@ -325,6 +325,13 @@ header {
   transition: transform 0.4s ease;
 }
 
+/* 桑都の杜の縦長写真 */
+#souto-slider .slider-track img.portrait {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background-color: #e4e2d8;
+}
+
 .slider-track img {
   flex: 0 0 100%;
   width: 100%;
@@ -723,8 +730,7 @@ footer {
         <div class="slider-window">
           <div class="slider-track">
             <!-- ※後から写真を用意して差し替えてください -->
-            <img src="images/cs1.jpg" alt="CS祭マーケット写真1">
-            <img src="images/cs2.jpg" alt="CS祭マーケット写真2">
+            <img src="images/CS.png" alt="CS祭マーケット写真1">
           </div>
         </div>
         <button class="gallery-arrow right" onclick="slideMove('cs-slider', 1)" aria-label="次の写真">›</button>
@@ -755,6 +761,12 @@ footer {
             <!-- ※後から写真を用意して差し替えてください -->
             <img src="images/komagino1.jpg" alt="高尾駒木野庭園写真1">
             <img src="images/komagino2.jpg" alt="高尾駒木野庭園写真2">
+            <img src="images/komagino3.jpg" alt="高尾駒木野庭園写真2">
+            <img src="images/komagino4.jpg" alt="高尾駒木野庭園写真2">
+            <img src="images/komagino5.jpg" alt="高尾駒木野庭園写真2">
+            <img src="images/komagino6.jpg" alt="高尾駒木野庭園写真2">
+            <img src="images/komagino7.jpg" alt="高尾駒木野庭園写真2">
+            <img src="images/komagino8.jpg" alt="高尾駒木野庭園写真2">
           </div>
         </div>
         <button class="gallery-arrow right" onclick="slideMove('komagino-slider', 1)" aria-label="次の写真">›</button>
@@ -781,8 +793,15 @@ footer {
         <div class="slider-window">
           <div class="slider-track">
             <!-- ※後から写真を用意して差し替えてください -->
-            <img src="images/souto1.jpg" alt="桑都の社写真1">
-            <img src="images/souto2.jpg" alt="桑都の社写真2">
+            <img src="images/souto1.png" alt="桑都の社写真1">
+            <img src="images/souto2.png" alt="桑都の社写真2" class="portrait">
+            <img src="images/souto3.png" alt="桑都の社写真3">
+            <img src="images/souto4.png" alt="桑都の社写真4">
+            <img src="images/souto5.png" alt="桑都の社写真5" class="portrait">
+            <img src="images/souto6.png" alt="桑都の社写真6">
+            <img src="images/souto7.png" alt="桑都の社写真7">
+            <img src="images/souto8.png" alt="桑都の社写真8">
+            <img src="images/souto9.png" alt="桑都の社写真9">
           </div>
         </div>
         <button class="gallery-arrow right" onclick="slideMove('souto-slider', 1)" aria-label="次の写真">›</button>
@@ -808,15 +827,15 @@ footer {
         <div class="slider-window">
           <div class="slider-track square-ratio">
             <!-- ※後から写真を用意して差し替えてください -->
-            <img src="images/future1.jpg" alt="お守り袋手作りキット">
-            <img src="images/future2.jpg" alt="今後の活動写真2">
+            <img src="images/future1.png" alt="お守り袋手作りキット">
+            <img src="images/future2.png" alt="今後の活動写真2">
           </div>
         </div>
         <button class="gallery-arrow right" onclick="slideMove('future-slider', 1)" aria-label="次の写真">›</button>
       </div>
 
       <div class="record-description">
-        <p>現在お声がけいただいている高尾の森わくわくビレッジと高尾駒木野庭園では、多摩織のキットや小物を常設販売させてもらうと話が進んでいる。<br>ワークショップは、開催したその場に参加してくれた人に多摩織を知ってもらう機会になる。常設販売という形で多摩織のキットや小物を置くことで、訪れた人がいつでも多摩織に出会い、知ってもらえるきっかけをつくれると考えている。<br>これからも、さまざまな形や方法を通して、多摩織に触れる入り口を少しずつ広げていきたい。</p>
+        <p>現在お声がけいただいている高尾の森わくわくビレッジと高尾駒木野庭園では、多摩織のキットや小物を常設販売させてもらうと話が進んでいる。<br>ワークショップは、開催したその場に参加してくれた人に多摩織を知ってもらう機会になる。それに加え、常設販売という形で多摩織のキットや小物を置くことで、訪れた人がいつでも多摩織に出会い、知ってもらえるきっかけをつくれると考えている。<br>これからも、さまざまな形や方法を通して、多摩織に触れる入り口を少しずつ広げていきたい。</p>
       </div>
     </article>
   </section>
